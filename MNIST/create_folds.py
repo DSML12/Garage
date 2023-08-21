@@ -24,6 +24,9 @@ if __name__ == '__main__'
   #Now add a Column called kfold
   x_train['kfold'] = -1
 
+  #Add image IDs 
+  x_train['image_ids'] = [f"train_{i}" for i in range(60000)]
+
   #KFold, StratifiedKFold, MultiLabelStratifiedKFold
   skf = StratifiedKFold(n_splits=5, shuffle=True)
 
