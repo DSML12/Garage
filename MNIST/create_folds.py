@@ -32,7 +32,7 @@ if __name__ == '__main__'
   for fold, (train_idx, valid_idx) in enumerate(skf.split(x_train, x_train['label'])):
     x_train.loc[valid_idx, 'kfold'] = fold
 
-  x_train.to_csv("train_with_kfold.csv, index=False)
+  x_train.to_csv("train_folds.csv, index=False)
   
 
   
