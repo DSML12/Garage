@@ -4,6 +4,7 @@
 import glob
 import joblib
 import pandas as pd
+from tqdm import tqdm
 
 #If more than one train file
 # files = glob.glob("/train_*.parquet")
