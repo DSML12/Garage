@@ -28,10 +28,7 @@ def model(data, type, num_of_folds):
     yvalidpred = LGBM_model.predict(xvalid)
     ytestpred = LGBM_model.predict(xtest)
 
-    valid_ids['pred'] = yvalidpred
-    valid_ids.set_index('image_id', inplace =True)
-    valid_prediction = valid_ids['pred'].to_dict()
-    valid_predictions.update(valid_prediction)
+    valid_predictions.update(dict(zip(valid_ids, yvalidpred)))
     test_predictions.append(ytestpred)  
   
   test_predictions = np.mean(np.stack(test_predictions), axis=0)
