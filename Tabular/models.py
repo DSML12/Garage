@@ -30,8 +30,8 @@ def model(type, num_of_folds):
     ytestpred = LGBM_model.predict(xtest)
 
     valid_ids['pred'] = yvalidpred
-    valid_id.set_index('image_id', inplace =True)
-    valid_prediction = valid_id['pred'].to_dict()
+    valid_ids.set_index('image_id', inplace =True)
+    valid_prediction = valid_ids['pred'].to_dict()
     valid_predictions.update(valid_prediction)
     test_predictions.append(ytestpred)  
   
