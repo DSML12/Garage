@@ -9,7 +9,7 @@ def model(data, type, num_of_folds):
   scores = []
   for i in range(num_of_folds):
      xtrain = data.loc[data.kfold != i].drop(['target', 'id', 'kfold'], axis=1)
-     valid_ids = data.loc[data.kfold == i][['id']]
+     valid_ids = data.loc[data.kfold == i]['id'].values.tolist()
      xvalid = data.loc[data.kfold == i].drop(['target', 'id', 'kfold'], axis=1)
       
      ytrain = data.loc[data.kfold != i]['target']
