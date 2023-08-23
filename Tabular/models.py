@@ -2,9 +2,8 @@ from catboost import CatBoostClassifier, CatBoostRegressor
 from xgboost import XGBRegressor, XGBClassifier
 from lightgbm import LGBMClassifier, LGBMRegressor
 
-data = pd.read_csv("train.csv")
 
-def model(type, num_of_folds):
+def model(data, type, num_of_folds):
   valid_predictions = {}
   test_predictions = []
   
@@ -16,13 +15,13 @@ def model(type, num_of_folds):
      ytrain = data.loc[data.kfold != i]['target']
      yvalid = data.loc[data.kfold == i]['target']
 
-     if type == "CatBoost":
+     if type == "catboost":
         model = CatBoostClassifier()
         
-    elif type == "XGBBoost":
+    elif type == "xgbboost":
         model = XGBClassifier()
 
-    elif type == "LGBM":
+    elif type == "lgbm":
         model = LGBMClassifier()
 
     model.fit(xtrain, ytrain, eval_set= (xvalid, yvalid))
@@ -37,3 +36,5 @@ def model(type, num_of_folds):
   
   test_predictions = np.mean(np.stack(test_predictions), axis=0)
   return test_predictions, valid_predictions
+
+test_predictions, valid_predictions = model(data = pd.read_csv("train.csv"), type='catboost', num_of_folds=5)
