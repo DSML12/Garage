@@ -7,7 +7,7 @@ from sklearn.model_selection import StratifiedKFold, KFold
 from iterstrat.ml_stratifiers import MultilabelStratifiedKFold
 
 
-if __name__ == '__main__'
+if __name__ == '__main__':
   (x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
 
   #Reshape 
@@ -37,7 +37,7 @@ if __name__ == '__main__'
 
   
   print(x_train.kfold.value_counts())
-  x_train.to_csv("train_folds.csv, index=False)
+  x_train.to_csv("train_folds.csv", index=False)
                 
   
 
