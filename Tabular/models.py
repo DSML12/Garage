@@ -9,9 +9,9 @@ def model(type, num_of_folds):
   test_predictions = []
   
   for i in range(num_of_folds):
-     xtrain = data.loc[data.kfold != i].drop(['target', 'id'], axis=1)
+     xtrain = data.loc[data.kfold != i].drop(['target', 'id', 'kfold'], axis=1)
      valid_ids = data.loc[data.kfold == i][['id']]
-     xvalid = data.loc[data.kfold == i].drop(['target', 'id'], axis=1)
+     xvalid = data.loc[data.kfold == i].drop(['target', 'id', 'kfold'], axis=1)
       
      ytrain = data.loc[data.kfold != i]['target']
      yvalid = data.loc[data.kfold == i]['target']
