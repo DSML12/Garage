@@ -17,6 +17,9 @@ train, test, y_train, y_test = train_test_split(data['review'], data['sentiment'
 #convert to df
 train = pd.DataFrame(train).reset_index(drop=True)
 test = pd.DataFrame(test).reset_index(drop=True)
+
+#add kfold column 
+#add label back to train
 train['kfold'] = -1
 train['sentiment'] = list(y_train.values)
 
