@@ -11,11 +11,10 @@ class ResNet34(nn.Module):
         self.l1 = nn.Linear(512, 200)
         self.relu = nn.ReLU()
         self.out = nn.Linear(200, 10)
+        
         #multi-label classification
         #self.out1 = nn.Linear(200, 10)
         #self.out2 = nn.Linear(200, 168)
-
-
 
     def forward(x):
         x = self.base.features(x)
