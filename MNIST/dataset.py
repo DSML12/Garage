@@ -22,8 +22,8 @@ class CustomDatasetTrain():
             self.augmentation = T.Compose([
                 T.Resize(size=(image_height, image_width)),
                 T.RandomAffine(degrees = 5, scale = (0.01, 0.01), translate = (0.001,0.001), shear = None),
-                T.RandomHorizontalFlip(p=.6),
-                T.RandomVerticalFlip(p=.6),
+                #T.RandomHorizontalFlip(p=.6),
+                #T.RandomVerticalFlip(p=.6),
                 T.ToTensor(),
                 T.Normalize(mean= mean, std = std)
             ])
