@@ -6,15 +6,15 @@ import numpy as np
 class ResNet34(nn.Module):
     def __init__(self):
         super(ResNet34, self).__init__()
-        self.base = pretrained.__dict__['reset34'](pretrained = 'imagenet')
+        self.base = pretrainedmodels.__dict__['resnet34'](pretrained = 'imagenet')
         self.pool = nn.AvgPool2d((3,3), stride=(2,2))
         self.l1 = nn.Linear(512, 200)
         self.relu = nn.ReLU()
         self.out = nn.Linear(200, 10)
-        
         #multi-label classification
         #self.out1 = nn.Linear(200, 10)
         #self.out2 = nn.Linear(200, 168)
+
 
     def forward(x):
         x = self.base.features(x)
