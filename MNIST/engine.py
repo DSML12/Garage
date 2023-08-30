@@ -7,6 +7,9 @@ import torch.nn as nn
 from tqdm import tqdm
 from sklearn.metrics import accuracy_score
 
+device = 'cuda' if torch.cuda.is_available() else 'cpu'
+device = torch.device(device)
+
 train = pd.read_csv('train_folds.csv')
 
 def run():
@@ -24,6 +27,11 @@ def run():
         valid_dataloader = torch.utils.data.DataLoader(valid_dataset, shuffle=True, batch_size=10024)
         
         model = ResNet34()
+        model = model.to(device)
+
+        #for multi-gpu
+        #model = nn.DataParallel(model)
+        
         optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
         for epoch in range(5):
             print(f'fold: {fold} and epoch: {epoch}')
@@ -32,25 +40,32 @@ def run():
             accu_score = []
             for data in tqdm(train_dataloader, total = len(train_dataloader)):
                 optimizer.zero_grad()
-                _, pred = model(data['image'])
-                pred_label = np.argmax(pred.detach().numpy() , axis=1)
+                image = data['image'].to(device, dtype=torch.float)
+                target = data['target'].to(device, dtype=torch.long)
+
+                _, pred = model(image)
+                pred_label = np.argmax(pred.cpu().detach().numpy() , axis=1)
                 accuracy = accuracy_score(pred_label, data['target'])
                 
                 print(f'Accuracy score: {accuracy}')
-                loss = loss_fn(pred, data['target'])
-                print(f'J {loss.detach().numpy()}')
+                loss = loss_fn(pred, target)
+                print(f'J {loss.cpu().detach().numpy()}')
                 loss.backward()
                 optimizer.step()
 
             model.eval()
             with torch.no_grad():
                 for data in valid_dataloader:
+                    image = data['image'].to(device, dtype=torch.float)
+                    target = data['target'].to(device, dtype=torch.long)
+                    
                     _, pred = model(data['image'])
-                    pred_label = np.argmax(pred.detach().numpy() , axis=1)
+                    pred_label = np.argmax(pred.cpu().detach().numpy() , axis=1)
                     accuracy = accuracy_score(pred_label, data['target'])
                     accu_score.append(accuracy)
+                    
                     print(f'Accuracy score: {accuracy}')
-                    loss = loss_fn(pred, data['target'])
-                    loss_score.append(loss.detach().numpy())
+                    loss = loss_fn(pred, target)
+                    loss_score.append(loss.cpu().detach().numpy())
             print(np.mean(loss_score))
             print(np.mean(np.array(accu_score)))
