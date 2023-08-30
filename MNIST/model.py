@@ -60,7 +60,7 @@ class ResNet34(nn.Module):
     def forward(self, x):
         batch_size = x.shape[0]
         x = self.base.features(x)
-        #since l1 is a 512x200 weights matrix, embed should be a batch_size X 512 matrix
+        #since l1 is a 512x200 weights matrix, embed should be a batch_sizex512 matrix
         embed = self.pool(x).reshape(batch_size, x.shape[1])
         x = self.l1(embed)
         x = self.relu(x)
