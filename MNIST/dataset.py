@@ -7,7 +7,7 @@ from PIL import Image
 import joblib
 
 class CustomDatasetTrain():
-    def __init__(self, folds, data, image_height, image_width, std, mean, augmentation=None, target=None):
+    def __init__(self, folds, data, image_height, image_width, std, mean, augmentation=None, targets=None):
         #self.data = data.drop(['image_id','label', 'kfold'], axis=1).values
         data = data.loc[data.kfold.isin(folds)].reset_index()
         self.targets = data['label'].values
