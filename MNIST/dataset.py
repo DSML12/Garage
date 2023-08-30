@@ -7,10 +7,10 @@ from PIL import Image
 import joblib
 
 class CustomDatasetTrain():
-    def __init__(self, folds, data, target, image_height, image_width, std, mean, augmentation=None):
+    def __init__(self, folds, data, image_height, image_width, std, mean, augmentation=None, target=None):
         #self.data = data.drop(['image_id','label', 'kfold'], axis=1).values
         data = data.loc[data.kfold.isin(folds)].reset_index()
-        self.targets = data['target'].values
+        self.targets = data['label'].values
         self.image_ids = data['image_id'].values
         if len(folds) == 1:
             self.augmentation = T.Compose([
@@ -47,6 +47,6 @@ class CustomDatasetTrain():
         return {
             'image_id': image_id,
             'image': image,
-            'target': torch.tensor(self.target[index], dtype=torch.long)
+            'target': torch.tensor(self.targets[index], dtype=torch.long)
         }
         
