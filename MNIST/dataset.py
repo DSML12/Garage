@@ -30,7 +30,7 @@ class CustomDatasetTrain():
     def __len__(self):
         return len(self.targets)
 
-    def __getitiem__(self, index):
+    def __getitem__(self, index):
         image_id = self.image_ids[index]
         image = joblib.load(f"images/{image_id}.pkl")
         image = image.reshape((28,28)).astype(float)
