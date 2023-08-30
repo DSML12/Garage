@@ -28,7 +28,7 @@ class CustomDatasetTrain():
                 T.Normalize(mean= mean, std = std)
             ])
     def __len__(self):
-        return len(self.target)
+        return len(self.targets)
 
     def __getitiem__(self, index):
         image_id = self.image_ids[index]
