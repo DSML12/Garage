@@ -47,7 +47,7 @@ import numpy as np
 class ResNet34(nn.Module):
     def __init__(self):
         super(ResNet34, self).__init__()
-        self.base = pretrainedmodels.__dict__['resnet34'](pretrained = 'imagenet').eval()
+        self.base = pretrainedmodels.__dict__['resnet34'](weights = 'imagenet').eval()
         self.pool = nn.AdaptiveAvgPool2d(output_size=(1, 1))
         self.l1 = nn.Linear(512, 200)
         self.relu = nn.ReLU()
