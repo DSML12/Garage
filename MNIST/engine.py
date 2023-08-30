@@ -7,7 +7,7 @@ import torch.nn as nn
 from tqdm import tqdm
 from sklearn.metrics import accuracy_score
 
-device = 'cuda' if torch.cuda.is_available() else 'cpu'
+device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
 device = torch.device(device)
 
 train = pd.read_csv('train_folds.csv')
