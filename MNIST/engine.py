@@ -23,8 +23,8 @@ def run():
         train_dataset = CustomDatasetTrain(folds = train_folds, data=train, image_height = 28, image_width = 28, std = [0.229, 0.224, 0.225] , mean =  [0.485, 0.456, 0.406])
         valid_dataset = CustomDatasetTrain(folds = valid_folds, data=train, image_height = 28, image_width = 28, std = [0.229, 0.224, 0.225] , mean =  [0.485, 0.456, 0.406])
     
-        train_dataloader = torch.utils.data.DataLoader(train_dataset, shuffle=True, batch_size=10024)
-        valid_dataloader = torch.utils.data.DataLoader(valid_dataset, shuffle=True, batch_size=10024)
+        train_dataloader = torch.utils.data.DataLoader(train_dataset, shuffle=True, batch_size=512)
+        valid_dataloader = torch.utils.data.DataLoader(valid_dataset, shuffle=True, batch_size=512)
         
         model = ResNet34()
         model = model.to(device)
