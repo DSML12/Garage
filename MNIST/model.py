@@ -56,7 +56,7 @@ class ResNet34(nn.Module):
         #self.out1 = nn.Linear(200, 10)
         #self.out2 = nn.Linear(200, 168)
 
-    def forward(x):
+    def forward(self, x):
         x = self.base.features(x)
         embed = self.pool(x)
         x = self.l1(embed)
