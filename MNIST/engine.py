@@ -59,7 +59,7 @@ def run():
                     image = data['image'].to(device, dtype=torch.float)
                     target = data['target'].to(device, dtype=torch.long)
                     
-                    _, pred = model(data['image'])
+                    _, pred = model(image)
                     pred_label = np.argmax(pred.cpu().detach().numpy() , axis=1)
                     accuracy = accuracy_score(pred_label, data['target'])
                     accu_score.append(accuracy)
