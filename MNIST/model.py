@@ -47,18 +47,21 @@ import numpy as np
 class ResNet34(nn.Module):
     def __init__(self):
         super(ResNet34, self).__init__()
-        self.base = pretrainedmodels.__dict__['resnet34'](pretrained = 'imagenet')
-        self.pool = nn.AvgPool2d((3,3), stride=(2,2))
+        self.base = pretrainedmodels.__dict__['resnet34'](pretrained = 'imagenet').eval()
+        self.pool = nn.AdaptiveAvgPool2d(output_size=(1, 1))
         self.l1 = nn.Linear(512, 200)
         self.relu = nn.ReLU()
         self.out = nn.Linear(200, 10)
+        
         #multi-label classification
         #self.out1 = nn.Linear(200, 10)
         #self.out2 = nn.Linear(200, 168)
 
     def forward(self, x):
+        batch_size = x.shape[0]
         x = self.base.features(x)
-        embed = self.pool(x)
+        #since l1 is a 512x200 weights matrix, embed should be a batch_size X 512 matrix
+        embed = self.pool(x).reshape(batch_size, x.shape[1])
         x = self.l1(embed)
         x = self.relu(x)
         x = self.out(x)
