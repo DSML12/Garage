@@ -62,7 +62,7 @@ def run():
             model.eval()
             with torch.no_grad():
                 for data in valid_dataloader:
-                    pred = mode(data['input_ids'], data['attention_mask'], data['token_type_ids'])
+                    pred = model(data['input_ids'], data['attention_mask'], data['token_type_ids'])
                     loss = loss_fn(pred, data['target'].unsqueeze(1))
                     score.append(loss.detach().numpy())
             print(np.mean(score))
