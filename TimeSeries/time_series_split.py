@@ -11,7 +11,7 @@ train.date = pd.to_datetime(train['date'], format='%m%d%Y %H:%M:%S')
 test.date = pd.to_datetime(test['date'], format='%m%d%Y %H:%M:%S')
 
 #For multiple time series, date columns is repreted so.
-# create a date dataframe using unique values of train['date']
+# make a date dataframe using unique values of train['date']
 date_df = pd.DataFrame(train.date.unique())
 date_df = date_df.rename(columns={0: 'date'})
 
