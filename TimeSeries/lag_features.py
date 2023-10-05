@@ -14,7 +14,7 @@ for key, value in groupby_dict:
     single_time_series_df = train.loc[(train['country'] == key[0]) & (train['store'] == key[1]) & (train['product'] == key[2])][['date', 'num_sold']]
     single_time_series_df.set_index('date', inplace=True)
 
-    #create a dictionary, with dates as key and the target as values
+    #make a dictionary, with dates as key and the target as values
     single_time_series_dict = single_time_series_df['target'].to_dict()
 
     #single_time_series_df.index - pd.Timedelta('731 days') # 2021-01-01 -> 2019-01-01
