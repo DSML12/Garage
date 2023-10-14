@@ -25,6 +25,9 @@ x_test = x_test.reshape(shape[0], 28*28)
 model.evaluate(x_test, y_test)
 
 ##############################################################################
+#                                  Conv1D                                    #
+##############################################################################
+
 import tensorflow as tf
 from tensorflow.keras.layers import Conv1D, MaxPooling1D, Flatten, Dense
 
@@ -58,6 +61,8 @@ x_test = x_test.reshape(shape[0], 28*28, 1) #shape = (10,000, 784, 1)
 model.evaluate(x_test, y_test)
 
 ##############################################################################
+#                                  Conv1D                                    #
+##############################################################################
 import tensorflow as tf
 from tensorflow.keras.layers import Conv1D, MaxPooling1D, Flatten, Dense
 
@@ -85,6 +90,8 @@ model.compile(optimizer='adam',
 model.fit(x_train, y_train, epochs=5, batch_size=16)
 model.evaluate(x_test, y_test)
 
+##############################################################################
+#                                    LSTM                                    #
 ##############################################################################
 import tensorflow as tf
 from tensorflow.keras.layers import LSTM, Flatten, Dense
@@ -117,6 +124,8 @@ x_test = x_test.reshape(shape[0], 28*28, 1) #shape = (10,000, 784, 1)
 model.evaluate(x_test, y_test)
 
 
+##############################################################################
+#                                    LSTM                                    #
 ##############################################################################
 import tensorflow as tf
 from tensorflow.keras.layers import LSTM, Flatten, Dense
